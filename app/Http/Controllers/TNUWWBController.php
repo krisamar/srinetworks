@@ -34,7 +34,7 @@ class TNUWWBController extends Controller
     {
         try{
             DB::beginTransaction();
-            $data = $request->all();
+            $validatedData = $request->all();
             $rules = [
                 'date' => 'required',
                 'application_no' => 'required',
@@ -66,12 +66,12 @@ class TNUWWBController extends Controller
                 'type.required' => 'Please select the Type',
             ];
 
-            $validator = Validator::make($data, $rules, $message);
+            $validator = Validator::make($validatedData, $rules, $message);
             if($validator->fails()){
                 return redirect()->back()->withErrors($validator)->withInput();
             }
 
-            TNUWWBModel::create($data);
+            TNUWWBModel::create($validator->validated());
             DB::commit();
 
             return redirect()->back()->with('flash_success','Details Created Successfully');
@@ -104,7 +104,7 @@ class TNUWWBController extends Controller
     {
         try{
             DB::beginTransaction();
-            $data = $request->all();
+            $validatedData = $request->all();
             $rules = [
                 'date' => 'required',
                 'application_no' => 'required',
@@ -136,12 +136,12 @@ class TNUWWBController extends Controller
                 'type.required' => 'Please select the Type',
             ];
 
-            $validator = Validator::make($data, $rules, $message);
+            $validator = Validator::make($validatedData, $rules, $message);
             if($validator->fails()){
                 return redirect()->back()->withErrors($validator)->withInput();
             }
 
-            $data()->update($data);
+            $data->update($validator->validated());
             DB::commit();
 
             return redirect()->back()->with('flash_success','Details Updated Successfully');

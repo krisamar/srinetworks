@@ -1,6 +1,6 @@
 @extends('layouts.header')
 
-@section('title', 'Employee View')
+@section('title', 'TNUWWB Application')
 
 @section('content')
 	<div class="container-fluid">

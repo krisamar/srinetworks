@@ -15,7 +15,7 @@ class ATMController extends Controller
      */
     public function index()
     {
-        $transaction = ATMModel::orderBy('created_at', 'desc')->paginate(20);
+        $transaction = ATMModel::orderBy('date', 'desc')->orderBy('created_at', 'desc')->get();
         return view('atm.index',['transaction' => $transaction]);
     }
 
@@ -29,7 +29,21 @@ class ATMController extends Controller
 
     public function dashboard()
     {
-        return view('dashboard');
+        $today = Carbon::today();
+        $monthStart = $today->copy()->startOfMonth();
+        $monthEnd = $today->copy()->endOfMonth();
+
+        $stats = [
+            'today_transactions' => (float) ATMModel::whereDate('date', $today)->sum('amount'),
+            'month_transactions' => (float) ATMModel::whereBetween('date', [$monthStart, $monthEnd])->sum('amount'),
+            'today_income' => (float) DB::table('table_income')->whereDate('date', $today)->sum('amount'),
+            'month_income' => (float) DB::table('table_income')->whereBetween('date', [$monthStart, $monthEnd])->sum('amount'),
+            'transaction_count' => ATMModel::whereBetween('date', [$monthStart, $monthEnd])->count(),
+        ];
+
+        $recentTransactions = ATMModel::orderBy('date', 'desc')->orderBy('created_at', 'desc')->limit(5)->get();
+
+        return view('dashboard', compact('stats', 'recentTransactions'));
     }
 
     /**
@@ -99,7 +113,7 @@ class ATMController extends Controller
             $request->file('images')->move(public_path('images/transaction'), $imageName);
             $data['images'] = $imageName;
         } else {
-            $data['images'] = null; // If no image is uploaded
+            $data['images'] = null;
         }
         
 
@@ -190,7 +204,7 @@ class ATMController extends Controller
             $request->file('images')->move(public_path('images/transaction'), $imageName);
             $data['images'] = $imageName;
         } else {
-            $data['images'] = null; // If no image is uploaded
+            unset($data['images']); // Preserve the existing receipt when no replacement is uploaded.
         }
         
 
@@ -342,7 +356,7 @@ public function getAllTransactionData()
                 'created_at' => now(), // Adding timestamps manually
                 'updated_at' => now()
             ]);
-            return redirect()->back()->with('flash_success','')->with('', $income);
+            return redirect()->back()->with('flash_success', 'Income added successfully.');
         }
     }
     public function getDailyIncome()

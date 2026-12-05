@@ -57,8 +57,9 @@
 												</li>
 										</ol>
 								</div>
-								<form action="{{ route('tnuwwb.store') }}" method="POST">
+								<form action="{{ route('tnuwwb.update', $data) }}" method="POST">
 										@csrf
+										@method('PUT')
 										<div class="col-md-12 mt-2">
 												<div class="row">
 														<div class="card">

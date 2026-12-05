@@ -1,66 +1,61 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sri Networks Operations Portal
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sri Networks is a Laravel 12 operations portal for tracking financial transactions, daily income, employees and TNUWWB applications. The admin experience uses a shared responsive layout, dashboard analytics and searchable/exportable data tables.
 
-## About Laravel
+## Main features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Dashboard KPIs for today's and current month's transaction and income totals.
+- Daily/monthly Chart.js views for transactions and income.
+- Transaction CRUD with mobile/bank-transfer details and receipt upload support.
+- TNUWWB application CRUD with payment, status and application-type tracking.
+- Searchable, sortable, paginated DataTables with filtered CSV export.
+- Responsive header, active navigation, administrator menu and persistent light/dark theme.
+- Accessible labels, keyboard focus, skip link, empty states and mobile-friendly actions.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technology
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2+, Laravel 12 and MySQL
+- Blade and Bootstrap 5.3
+- DataTables 1.13, Chart.js and SweetAlert2
+- Vite/Tailwind remains available for future bundled assets; the admin theme currently lives in `public/css/admin.css` so the existing XAMPP setup works without an asset build.
 
-## Learning Laravel
+## Local setup (XAMPP / Windows)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. Place the project in `C:\xampp\htdocs\srinetworks`.
+2. Copy `.env.example` to `.env` and configure MySQL.
+3. Install Composer dependencies.
+4. Run `C:\xampp\php\php.exe artisan key:generate`.
+5. Run `C:\xampp\php\php.exe artisan migrate --seed`.
+6. Serve through Apache or run `C:\xampp\php\php.exe artisan serve`.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Never commit `.env` or real credentials. Seeder credentials are for local development only and must be changed before deployment.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Project map
 
-## Laravel Sponsors
+| Area | Primary files |
+| --- | --- |
+| Routes | `routes/web.php` |
+| Dashboard and transaction logic | `app/Http/Controllers/ATMController.php` |
+| TNUWWB logic | `app/Http/Controllers/TNUWWBController.php` |
+| Shared admin shell | `resources/views/layouts/header.blade.php` |
+| Admin design system | `public/css/admin.css`, `public/js/admin.js` |
+| Dashboard | `resources/views/dashboard.blade.php` |
+| Transaction pages | `resources/views/atm/` |
+| TNUWWB pages | `resources/views/tnuwwb/` |
+| Shared option labels | `config/const.php` |
+| Page documentation | `docs/pages/` |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Documentation contract
 
-### Premium Partners
+Read [AGENTS.md](AGENTS.md) before modifying the application. Each functional page has a file in `docs/pages/`. When page behavior, routes, validation, data fields or UI features change, update its page document in the same change. Update this README when setup, architecture or top-level features change.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Verification
 
-## Contributing
+```powershell
+C:\xampp\php\php.exe artisan route:list
+C:\xampp\php\php.exe artisan test
+C:\xampp\php\php.exe artisan view:cache
+C:\xampp\php\php.exe artisan view:clear
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+For UI changes, manually check desktop/mobile widths, both colour themes, DataTable search/export, forms, validation errors and delete confirmations.
